@@ -11,6 +11,15 @@ export function ModelUploadForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  async function readErrorMessage(response: Response, fallback: string) {
+    try {
+      const data = (await response.json()) as { error?: string };
+      return data.error ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!file) {
@@ -31,7 +40,8 @@ export function ModelUploadForm() {
       });
 
       if (!uploadRes.ok) {
-        throw new Error("Upload failed");
+        const message = await readErrorMessage(uploadRes, "Upload failed");
+        throw new Error(message);
       }
 
       const uploaded = (await uploadRes.json()) as {
@@ -51,15 +61,16 @@ export function ModelUploadForm() {
       });
 
       if (!modelRes.ok) {
-        throw new Error("Failed to create model");
+        const message = await readErrorMessage(modelRes, "Failed to create model");
+        throw new Error(message);
       }
 
       setTitle("");
       setDescription("");
       setFile(null);
       router.refresh();
-    } catch {
-      setError("Could not publish model");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not publish model");
     } finally {
       setSubmitting(false);
     }

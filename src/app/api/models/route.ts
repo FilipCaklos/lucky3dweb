@@ -19,28 +19,33 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const session = await getServerSession(authOptions);
+  try {
+    const session = await getServerSession(authOptions);
 
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const parsed = modelSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid model payload" }, { status: 400 });
+    }
+
+    const created = await prisma.model.create({
+      data: {
+        title: parsed.data.title,
+        description: parsed.data.description,
+        format: parsed.data.format,
+        fileUrl: parsed.data.fileUrl,
+        ownerId: session.user.id,
+      },
+    });
+
+    return NextResponse.json(created, { status: 201 });
+  } catch (error) {
+    console.error("Create model failed", error);
+    return NextResponse.json({ error: "Could not save model to database" }, { status: 500 });
   }
-
-  const body = await request.json();
-  const parsed = modelSchema.safeParse(body);
-
-  if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid model payload" }, { status: 400 });
-  }
-
-  const created = await prisma.model.create({
-    data: {
-      title: parsed.data.title,
-      description: parsed.data.description,
-      format: parsed.data.format,
-      fileUrl: parsed.data.fileUrl,
-      ownerId: session.user.id,
-    },
-  });
-
-  return NextResponse.json(created, { status: 201 });
 }

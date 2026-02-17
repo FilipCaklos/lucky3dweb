@@ -77,10 +77,20 @@ Open your domain in browser and test:
 ## 8) Update deployment
 
 ```bash
-cd /srv/lucky3d
-git pull
+cd /srv/lucky3d/lucky3dweb
+
+# if pull is blocked by untracked docker-compose.yml
+mv docker-compose.yml docker-compose.local.bak
+
+git pull origin main
 docker compose up -d --build
 docker compose exec app npm run prisma:migrate
+```
+
+If `docker-compose.local.bak` had custom server-only changes, compare and re-apply them:
+
+```bash
+diff -u docker-compose.local.bak docker-compose.yml
 ```
 
 ## 9) Rollback
