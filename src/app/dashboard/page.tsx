@@ -18,19 +18,25 @@ export default async function DashboardPage() {
   });
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-2">
+    <main className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-2">
       <ModelUploadForm />
-      <section className="rounded-xl border border-black/10 p-4">
-        <h2 className="mb-3 text-lg font-semibold">Your models</h2>
+      <section className="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+        <h2 className="mb-3 text-lg font-semibold text-white">Your models</h2>
         <div className="space-y-3">
           {models.length === 0 ? (
-            <p className="text-sm text-black/60">No models uploaded yet.</p>
+            <p className="text-sm text-slate-400">No models uploaded yet.</p>
           ) : (
             models.map((model) => (
-              <article key={model.id} className="rounded-md border border-black/10 p-3">
-                <h3 className="font-medium">{model.title}</h3>
-                <p className="text-xs uppercase text-black/60">{model.format}</p>
-                <Link href={`/models/${model.id}`} className="mt-2 inline-block text-sm underline">
+              <article
+                key={model.id}
+                className="rounded-xl border border-white/10 bg-slate-950/60 p-3"
+              >
+                <h3 className="font-medium text-white">{model.title}</h3>
+                <p className="text-xs uppercase text-slate-400">{model.format}</p>
+                <Link
+                  href={`/models/${model.id}`}
+                  className="mt-2 inline-block text-sm font-medium text-cyan-300 hover:text-cyan-200"
+                >
                   Open viewer
                 </Link>
               </article>

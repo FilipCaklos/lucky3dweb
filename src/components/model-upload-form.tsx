@@ -66,36 +66,39 @@ export function ModelUploadForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-black/10 p-4">
-      <h2 className="text-lg font-semibold">Upload model</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4 rounded-2xl border border-white/10 bg-slate-900/70 p-5"
+    >
+      <h2 className="text-lg font-semibold text-white">Upload model</h2>
       <div className="space-y-1">
-        <label className="text-sm">Title</label>
+        <label className="text-sm text-slate-300">Title</label>
         <input
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          className="w-full rounded-md border border-black/20 px-3 py-2"
+          className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
           required
           minLength={3}
           maxLength={120}
         />
       </div>
       <div className="space-y-1">
-        <label className="text-sm">Description</label>
+        <label className="text-sm text-slate-300">Description</label>
         <textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
-          className="w-full rounded-md border border-black/20 px-3 py-2"
+          className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
           rows={4}
           maxLength={1500}
         />
       </div>
       <div className="space-y-1">
-        <label className="text-sm">File (.stl, .obj, .glb, .gltf)</label>
+        <label className="text-sm text-slate-300">File (.stl, .obj, .glb, .gltf)</label>
         <input
           type="file"
           accept=".stl,.obj,.glb,.gltf"
           onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-          className="w-full rounded-md border border-black/20 px-3 py-2"
+          className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-300"
           required
         />
       </div>
@@ -103,7 +106,7 @@ export function ModelUploadForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-md bg-black px-4 py-2 text-white disabled:opacity-50"
+        className="rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 disabled:opacity-50"
       >
         {submitting ? "Uploading..." : "Publish model"}
       </button>

@@ -70,6 +70,16 @@ Open `http://localhost:3000`.
 3. Set runtime port to `8080`.
 4. Set required environment variables.
 
+## Deploy on Droplet (recommended for full control)
+
+Production stack files are included:
+
+- `docker-compose.yml`
+- `Caddyfile.example`
+- `DEPLOY_PRODUCTION.md`
+
+Use `DEPLOY_PRODUCTION.md` for full step-by-step setup and updates.
+
 ## Database Migrations (Production)
 
 Run this during release/deploy phase:

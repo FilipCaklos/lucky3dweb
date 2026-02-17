@@ -33,47 +33,48 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold">Create account</h1>
-      <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-black/10 p-5">
+    <main className="mx-auto max-w-md px-4 py-12">
+      <h1 className="mb-2 text-3xl font-bold text-white">Create account</h1>
+      <p className="mb-6 text-sm text-slate-300">Start uploading and sharing your printable models.</p>
+      <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-white/10 bg-slate-900/70 p-6">
         <div className="space-y-1">
-          <label className="text-sm">Name</label>
+          <label className="text-sm text-slate-300">Name</label>
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="w-full rounded-md border border-black/20 px-3 py-2"
+            className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
             required
             minLength={2}
             maxLength={50}
           />
         </div>
         <div className="space-y-1">
-          <label className="text-sm">Email</label>
+          <label className="text-sm text-slate-300">Email</label>
           <input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-md border border-black/20 px-3 py-2"
+            className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
             required
           />
         </div>
         <div className="space-y-1">
-          <label className="text-sm">Password</label>
+          <label className="text-sm text-slate-300">Password</label>
           <input
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full rounded-md border border-black/20 px-3 py-2"
+            className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
             required
             minLength={8}
           />
         </div>
-        <p className="text-xs text-black/60">Password must include upper/lower case letters and a number.</p>
+        <p className="text-xs text-slate-400">Password must include upper/lower case letters and a number.</p>
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-black px-4 py-2 text-white disabled:opacity-50"
+          className="w-full rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 disabled:opacity-50"
         >
           {loading ? "Creating account..." : "Create account"}
         </button>

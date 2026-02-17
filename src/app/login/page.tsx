@@ -35,26 +35,27 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold">Log in</h1>
-      <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-black/10 p-5">
+    <main className="mx-auto max-w-md px-4 py-12">
+      <h1 className="mb-2 text-3xl font-bold text-white">Log in</h1>
+      <p className="mb-6 text-sm text-slate-300">Access your dashboard and publish 3D models.</p>
+      <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-white/10 bg-slate-900/70 p-6">
         <div className="space-y-1">
-          <label className="text-sm">Email</label>
+          <label className="text-sm text-slate-300">Email</label>
           <input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-md border border-black/20 px-3 py-2"
+            className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
             required
           />
         </div>
         <div className="space-y-1">
-          <label className="text-sm">Password</label>
+          <label className="text-sm text-slate-300">Password</label>
           <input
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full rounded-md border border-black/20 px-3 py-2"
+            className="w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-cyan-300"
             required
           />
         </div>
@@ -62,13 +63,13 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-black px-4 py-2 text-white disabled:opacity-50"
+          className="w-full rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 disabled:opacity-50"
         >
           {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
-      <p className="mt-4 text-sm text-black/70">
-        No account? <Link href="/register" className="underline">Create one</Link>
+      <p className="mt-4 text-sm text-slate-300">
+        No account? <Link href="/register" className="text-cyan-300 hover:text-cyan-200">Create one</Link>
       </p>
     </main>
   );
