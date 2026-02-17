@@ -1,0 +1,29 @@
+name: lucky3d
+services:
+  - name: web
+    dockerfile_path: Dockerfile
+    github:
+      branch: main
+      deploy_on_push: true
+      repo: YOUR_GITHUB_USER/YOUR_REPO
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    envs:
+      - key: NODE_ENV
+        value: production
+      - key: NEXTAUTH_URL
+        value: https://your-domain.com
+      - key: NEXTAUTH_SECRET
+        type: SECRET
+        value: REPLACE_ME
+      - key: DATABASE_URL
+        type: SECRET
+        value: REPLACE_ME
+      - key: AZURE_STORAGE_CONNECTION_STRING
+        type: SECRET
+        value: REPLACE_ME
+      - key: AZURE_STORAGE_ACCOUNT_NAME
+        value: yourstorageaccount
+      - key: AZURE_STORAGE_CONTAINER_NAME
+        value: lucky3d-models

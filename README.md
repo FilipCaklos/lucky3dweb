@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Lucky3D
 
-## Getting Started
+Production-ready website for 3D printing models with:
 
-First, run the development server:
+- Account registration and secure login
+- Protected dashboard for model uploads
+- In-browser 3D model viewer for `.stl`, `.obj`, `.glb`, `.gltf`
+- Azure Blob Storage integration for uploaded files
+- DigitalOcean-ready Docker deployment
+
+## Stack
+
+- Next.js (App Router, TypeScript)
+- NextAuth (credentials auth)
+- Prisma ORM + PostgreSQL
+- React Three Fiber + Three.js loaders
+- Azure Blob Storage (`@azure/storage-blob`)
+
+## Environment Variables
+
+Use `.env.example` and set:
+
+- `DATABASE_URL` (DigitalOcean Managed PostgreSQL recommended)
+- `NEXTAUTH_URL` (your public domain)
+- `NEXTAUTH_SECRET` (long random secret)
+- `AZURE_STORAGE_CONNECTION_STRING`
+- `AZURE_STORAGE_ACCOUNT_NAME`
+- `AZURE_STORAGE_CONTAINER_NAME`
+
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy environment variables:
+
+```bash
+copy .env.example .env
+```
+
+3. Generate Prisma client:
+
+```bash
+npm run prisma:generate
+```
+
+4. Run dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to DigitalOcean App Platform
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Option A: Use included app spec
 
-## Learn More
+1. Update `.do/app.yaml` with your GitHub repo and real values.
+2. In DigitalOcean App Platform, create app from spec (`.do/app.yaml`).
+3. Set all `SECRET` env values in DO UI.
 
-To learn more about Next.js, take a look at the following resources:
+### Option B: Create app manually from Dockerfile
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Point DigitalOcean to this repo.
+2. Select Dockerfile build.
+3. Set runtime port to `8080`.
+4. Set required environment variables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database Migrations (Production)
 
-## Deploy on Vercel
+Run this during release/deploy phase:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run prisma:migrate
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Azure Blob Storage Notes
+
+- Container should allow blob read access (or use SAS URLs if private).
+- Uploaded models are stored in Azure and their HTTPS URL is saved in DB.
+- If Azure env vars are missing, app falls back to local `/public/uploads` (dev-only behavior).
+
+## Docker
+
+Build and run locally:
+
+```bash
+docker build -t lucky3d .
+docker run -p 8080:8080 --env-file .env lucky3d
+```
+
+## Scripts
+
+- `npm run dev` – start dev server
+- `npm run build` – production build
+- `npm run start` – run production server
+- `npm run prisma:generate` – generate Prisma client
+- `npm run prisma:push` – push schema (development only)
+- `npm run prisma:migrate` – apply production migrations
